@@ -4,7 +4,7 @@ Tato část Wiki popisuje zajímavé věci při implementaci programu.
 <h3>ID prvků na stránce</h3>
 Pro každý **div, který zobrazuje performance info o jednom konkrétním generátoru** pro jednu konkrétní metodu je identifikátor sestavený z jeho generátoru a to následovně: **packageName_className_methodAbbreviatedParams_number**, kde:
 * _methodAbbreviatedParams_ je string sestavený z parametrů tak, že se vždy vezme první písmeno z názvu typu
-* _number_ pak počet určující kolikrát už je na dané stránce tento generátor použit (pro případ, že by se daný generátor na jedné stránce objevil víckrát).
+* _number_ pak číslo určující kolikrát už je na dané stránce tento generátor použit (pro případ, že by se daný generátor na jedné stránce objevil víckrát).
 
 Jednotlivé prvky divu (=parametry generátoru + submit button + graf), pak mají ID odvozené z daného divu a jejich pořadí, popřípadě pak ještě nějakého suffixu (slider, sliderTextbox,...)
 
