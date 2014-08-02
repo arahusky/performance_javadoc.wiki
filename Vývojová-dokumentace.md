@@ -28,3 +28,9 @@ function isDivisible(u, d) {
 }
 ```
 
+<h3>HTTP Server</h3>
+Jako HTTP server bude použit com.sun.net.httpserver
+
+<h3>JSON Parser</h3>
+http://www.json.org/java/index.html
+
