@@ -32,5 +32,6 @@ function isDivisible(u, d) {
 Jako HTTP server bude použit com.sun.net.httpserver
 
 <h3>JSON Parser</h3>
+Tak to vypadá, že je JSON už implementovaný v Javě. Tj. žádná externí třída :).
 http://www.json.org/java/index.html
 
