@@ -34,3 +34,6 @@ Jako HTTP server bude použit com.sun.net.httpserver
 <h3>JSON Parser</h3>
 http://www.json.org/java/index.html
 
+<h3>Logging</h3>
+Vzhledem k vícevláknovému serveru je nutné zajistit thread-safe logging. Ten je ale třídou java.util.logging.Logger zajištěn (http://docs.oracle.com/javase/7/docs/api/java/util/logging/Logger.html)
+
