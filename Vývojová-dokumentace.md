@@ -37,3 +37,6 @@ http://www.json.org/java/index.html
 <h3>Logging</h3>
 Vzhledem k vícevláknovému serveru je nutné zajistit thread-safe logging. Ten je ale třídou java.util.logging.Logger zajištěn (http://docs.oracle.com/javase/7/docs/api/java/util/logging/Logger.html)
 
+<h3>Table sorter</h3>
+http://tablesorter.com/docs/example-option-sort-list.html	
+
