@@ -29,6 +29,39 @@ The notes here list some minor issues with the code that are typically easy to f
 - [ ] `AnnotationWorker`: invert the `if`s. If the annotation is not of the correct type, `continue` the loop.
 - [ ] `AnnotationWorker`: save the package name in a named constant, maybe?
 - [ ] `doclets` package: list somewhere which classes are yours, which you modified and which you left intact
+- [ ] `sentSuccesHeaderAndBodyAndClose()` ought to be in some `HttpExchangeUtils` class rather than in the abstract handler
+- [ ] `ClassSiteHandler#returnHeading()` uses hard-coded `localhost:8080`.
+- [ ] `ClassSiteHandler#formatMethods()` can accept `Collection` instead of `ArrayList`
+- [ ] `ResultCacheForWeb` can return `Collection` instead of `ArrayList` (or at least `List` if you expect random-access)
+- [ ] Make the *Sorry, there was a problem* string a constant somewhere.
+- [ ] The site handlers can assume that there is a database connection. The caller shall take care of displaying an error message.
+- [ ] `MethodMeasurer` class shall do only one thing. Move the unit conversions etc. to separate classes. They ought to be static, by the way.
+- [ ] Rethink how the interface to the cache and for measuring looks like. Below is just a sketch of something that could maybe simplify the code a little bit and be more extensible than the current solution. Notice that there is also a special interface for measuring. That would allow to change different measuring backends (e.g. using reflection vs. generated code). The code is also probably more ready if we would like to measure other stuff than just execution time (e.g. also measure consumed memory or cache misses). The code below misses a place where the "quality" of the measurement is handled. That is partly done by the runner but it ought to be reflected in the result as it tells the framework whether more measurements are needed.
+```java
+/* Bind together all the information describing single point.
+ * That is, method, workload and parameters (probably together
+ * with version of the method/workload?).
+ */
+interface BenchmarkSetting {  getMethod(), getWorkload(), .... }
 
+/* Bind together benchmark settings and the resulting statistics.
+ * The statistic loading can be lazy if the results are stored in
+ * multiple tables.
+ */
+interface BenchmarkResult {
+   BenchmarkSetting get...();
+   Statistic getStatistic();
+}
 
-[ will add some more ]
+/* Get and store results in the database. */
+interface ResultDatabase {
+   void connect() throws ...;
+   BenchmarkResult getResult(BenchmarkSetting s) throws NotConnected, NoSuchData, ...;
+   ...
+}
+
+/* Runs the measurement. Mutual exclusion is responsibility of the caller. */
+interface BenchmarkRunner {
+   Statistic measure(BenchmarkSetting s);
+}
+```
