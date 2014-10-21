@@ -4,5 +4,21 @@ The notes here list some minor issues with the code that are typically easy to f
 
 - [ ] It seems that *suffixing* the test classes witht the word `Test` is a more often used convention (e.g. use `TestJavascriptLoader` instead of `TestJavascriptLoader`)
 - [ ] It is not necessary to prefix all the test methods with `test`: write more what the test does (e.g. `shallGetNullForNonExistingFile` instead of `testGetFileContentNotExist`)
+- [ ] In `TestAbstractSiteHandler#testGetMethodFromQuery1` you can shorten the code by using `Assert.assertEquals(Arrays.asList("int", "int"), mi.getParams());`
+- [ ] Repeated code in `TestAbstractSiteHandler` shall be factored out to a separate method.
+- [ ] Do the methods `getMethodFromQuery` and `chainParameters` really belong to `AbstractSiteHandler`? They ought to be static, at least.
+- [ ] `TestDetailedSiteHandler`: create your own assert or factor out the repeated code into a method.
+- [ ] `TestDetailedSiteHandler`: split the code into more tests (helps to pin-point the actual origin of the potential failure better)
+- [ ] `ResultDatabaseCache`: add constructor to specify the URL
+- [ ] `ResultDatabaseCache`: drop the special methods for testing, find a way how to use the normal ones (otherwise you are testing your *testing* code, not your *production* one)
+- [ ] `TestMeasurementResult`, `TestMethodInfo`: use `Assert.assertNotEquals()` and `Assert.assertEquals`
+- [ ] `TestMethodInfo`: is it necessary to use actual package/class names? Using shorter names would make the code more readable. Probably also using constants for the `Workload` & co. classes...
+- [ ] `TestMethodMeasurer`: use the standard `Assert.assertArrayEquals` method instead of the home-brewed one
+- [ ] `MethodMeasurer#findOtherValues` ought to be static
+- [ ] `TestMethodMeasurer#testFindOtherValuesSimple` could be simplified to `Assert.assertArrayEquals(new double[] {14, 16, 18}, MethodMeasurer.findOtherValues(2, 12, 20, 3)`...
+- [ ] `TestMethodMeasurer`: use constant for the epsilon
+- [ ] `TestMethodMeasurer`: split the code into more tests (e.g. in `testReturnHowManyInInterval` or `testFindNearestPossibleValue`)
+- [ ] `Statistics` class shall be decoupled from the measured method. Create a `MeasurementStatistic` class that will bound together the method, workload, arguments and the numbers together.
+
 
 [ will add some more ]
