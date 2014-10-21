@@ -19,6 +19,11 @@ The notes here list some minor issues with the code that are typically easy to f
 - [ ] `TestMethodMeasurer`: use constant for the epsilon
 - [ ] `TestMethodMeasurer`: split the code into more tests (e.g. in `testReturnHowManyInInterval` or `testFindNearestPossibleValue`)
 - [ ] `Statistics` class shall be decoupled from the measured method. Create a `MeasurementStatistic` class that will bound together the method, workload, arguments and the numbers together.
+- [ ] `@ParamDesc`: use `value` for the attribute name. You do not need to specify its name when using it.
+- [ ] `example002.Generators`: factor out the common code
+- [ ] `example002.SimpleWaiting`: the enums can have methods that would tell number of milliseconds to wait. That would remove the awful `switch`.
+- [ ] `GralTest`: what shall the code measure? If only the plot rendering, that the data must be generated outside of the plotting routine.
+
 
 
 [ will add some more ]
